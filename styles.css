@@ -857,6 +857,10 @@ img {
         width: 72px;
     }
 
+    .gallery-slide {
+        flex: 0 0 100%;
+    }
+
     .decor-leaf,
     .decor-flower {
         opacity: 0.35;

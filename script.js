@@ -57,7 +57,7 @@ document.querySelectorAll('[data-video-box]').forEach((box) => {
     }
     if (!images.length) return;
 
-    const visibleCount = 3;
+    const getVisibleCount = () => (window.matchMedia('(max-width: 600px)').matches ? 1 : 3);
     let index = 0;
     let lightboxIndex = 0;
 
@@ -72,8 +72,10 @@ document.querySelectorAll('[data-video-box]').forEach((box) => {
         track.appendChild(slide);
     });
 
-    const maxIndex = Math.max(0, images.length - visibleCount);
     const updateSlider = () => {
+        const visibleCount = getVisibleCount();
+        const maxIndex = Math.max(0, images.length - visibleCount);
+        if (index > maxIndex) index = maxIndex;
         track.style.transform = `translateX(-${(index * 100) / visibleCount}%)`;
         if (prevBtn) prevBtn.disabled = index <= 0;
         if (nextBtn) nextBtn.disabled = index >= maxIndex;
@@ -87,11 +89,14 @@ document.querySelectorAll('[data-video-box]').forEach((box) => {
     });
 
     nextBtn?.addEventListener('click', () => {
+        const maxIndex = Math.max(0, images.length - getVisibleCount());
         if (index < maxIndex) {
             index += 1;
             updateSlider();
         }
     });
+
+    window.addEventListener('resize', updateSlider);
 
     const openLightbox = (i) => {
         lightboxIndex = i;
