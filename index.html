@@ -59,92 +59,105 @@
             </div>
         </section>
 
-        <!-- Section 2: Video & Brand Intro Strip -->
+        <!-- Section 2: Video Pair, Brand Intro & Image Gallery Slider -->
         <section class="intro-section">
             <img class="decor-leaf" src="assets/images/leaf-decor.svg" alt="" aria-hidden="true">
-            <div class="container intro-grid">
-                <div class="intro-video-col">
-                    <div class="video-player portrait-video" data-video-box>
-                        <video playsinline preload="metadata" poster="assets/images/video2-poster.jpg">
-                            <source src="assets/videos/video2.mp4" type="video/mp4">
-                        </video>
-                        <button type="button" class="video-play-btn" aria-label="Phát video trải nghiệm sản phẩm Mij:Go">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"/></svg>
-                        </button>
+            <div class="container">
+                <div class="intro-grid">
+                    <div class="intro-videos-pair">
+                        <div class="video-player portrait-video" data-video-box>
+                            <video playsinline preload="metadata" poster="assets/images/video2-poster.jpg">
+                                <source src="assets/videos/video2.mp4" type="video/mp4">
+                            </video>
+                            <button type="button" class="video-play-btn" aria-label="Phát video trải nghiệm sản phẩm Mij:Go">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="video-player portrait-video" data-video-box>
+                            <video playsinline preload="metadata">
+                                <source src="assets/videos/Clip%201%20(ph%C3%B4ng%20H%E1%BB%93ng).mp4" type="video/mp4">
+                            </video>
+                            <button type="button" class="video-play-btn" aria-label="Phát clip sản phẩm Mij:Go">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="intro-copy-col">
+                        <img class="intro-logo" src="assets/images/logo.svg" alt="Mij:Go" width="185" height="67">
+                        <p class="tagline">
+                            <strong>Siêu Mềm Mại</strong> | Siêu Thoáng Mát | Siêu Thấm Hút
+                        </p>
+                        <div class="quote-row">
+                            <img class="jp-diaper-icon" src="assets/images/jpdiaper.png" alt="Biểu tượng tã Mij:Go" width="116" height="114">
+                            <blockquote class="brand-quote">
+                                Mang lại cảm giác thoải mái, dễ chịu cho bé trong từng giấc ngủ!
+                            </blockquote>
+                        </div>
                     </div>
                 </div>
 
-                <div class="intro-copy-col">
-                    <img class="intro-logo" src="assets/images/logo.svg" alt="Mij:Go" width="185" height="67">
-                    <p class="tagline">
-                        <strong>Siêu Mềm Mại</strong> | Siêu Thoáng Mát | Siêu Thấm Hút
-                    </p>
-                    <div class="quote-row">
-                        <img class="jp-diaper-icon" src="assets/images/jpdiaper.png" alt="Biểu tượng tã Mij:Go" width="116" height="114">
-                        <blockquote class="brand-quote">
-                            Mang lại cảm giác thoải mái, dễ chịu cho bé trong từng giấc ngủ!
-                        </blockquote>
+                <!-- Image Gallery Slider (3 per view, loaded from gallery.json) -->
+                <div class="gallery-slider" data-gallery-slider>
+                    <button type="button" class="gallery-nav gallery-prev" aria-label="Ảnh trước">&#10094;</button>
+                    <div class="gallery-viewport">
+                        <div class="gallery-track" data-gallery-track></div>
                     </div>
+                    <button type="button" class="gallery-nav gallery-next" aria-label="Ảnh tiếp theo">&#10095;</button>
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: Size Guide, Usage Instructions & Product Lineup -->
-        <section class="size-section">
-            <div class="size-bg" aria-hidden="true"></div>
-            <img class="decor-paw paw-left" src="assets/images/paw.png" alt="" aria-hidden="true">
-            <img class="decor-paw paw-right" src="assets/images/paw.png" alt="" aria-hidden="true">
+        <!-- Section 5: Certifications -->
+        <section class="cert-section">
+            <img class="decor-flower" src="assets/images/leaf-decor.svg" alt="" aria-hidden="true">
+            <img class="decor-paw cert-paw" src="assets/images/paw.png" alt="" aria-hidden="true">
 
-            <div class="container size-inner">
+            <div class="container cert-inner">
                 <h2 class="section-heading">
-                    Chọn size dễ dàng,<br>hợp dáng bé cưng
+                    Chứng nhận<br>Tã bỉm Mij:Go
                 </h2>
 
-                <div class="size-grid" role="list" aria-label="Bảng size tã bỉm Mij:Go">
-                    <div class="size-row size-row-top">
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-m.png" alt="Size M: 6 đến 11kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-l.png" alt="Size L: 9 đến 14kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-xl.png" alt="Size XL: 12 đến 17kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-xxl.png" alt="Size XXL: 15 đến 20kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                    </div>
-                    <div class="size-row size-row-bottom">
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-3xl.png" alt="Size 3XL: 18 đến 23kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-4xl.png" alt="Size 4XL: 22 đến 28kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                        <div class="size-item" role="listitem">
-                            <img src="assets/images/size-5xl.png" alt="Size 5XL: trên 27kg, 50 miếng mỗi bịch" width="120" height="149">
-                        </div>
-                    </div>
-                </div>
+                <div class="cert-grid">
+                    <div class="cert-row cert-row-top">
+                        <a class="cert-card" href="assets/docs/chung-thu-giam-dinh-mijgo.pdf" target="_blank" rel="noopener">
+                            <h3>Chứng Thư Giám Định</h3>
+                            <div class="cert-thumb">
+                                <img src="assets/images/cert-giamdinh.jpg" alt="Chứng Thư Giám Định Tã Bỉm Mij:Go" width="183" height="267">
+                            </div>
+                        </a>
 
-                <div class="usage-guide">
-                    <div class="usage-step">
-                        <img src="assets/images/step-1.png" alt="Bước 1: Xỏ từng bên chân của bé vào tã" width="140" height="115">
-                        <p>Xỏ từng bên chân của bé vào tã</p>
+                        <a class="cert-card" href="assets/docs/kiem-dinh-quatest-3.pdf" target="_blank" rel="noopener">
+                            <h3>Kiểm Định QUATEST 3</h3>
+                            <div class="cert-thumb">
+                                <img src="assets/images/cert-quatest3.jpg" alt="Phiếu kết quả thử nghiệm Kiểm Định QUATEST 3" width="183" height="267">
+                            </div>
+                        </a>
                     </div>
-                    <div class="usage-step">
-                        <img src="assets/images/step-2.png" alt="Bước 2: Kéo tã lên đến vị trí ngang bụng" width="140" height="117">
-                        <p>Kéo tã lên đến vị trí ngang bụng</p>
-                    </div>
-                    <div class="usage-step">
-                        <img src="assets/images/step-3.png" alt="Bước 3: Kéo mép chun bên hông để ngăn tràn ra ngoài" width="140" height="120">
-                        <p>Kéo mép chun bên hông để ngăn tràn ra ngoài</p>
-                    </div>
-                </div>
 
-                <div class="lineup-wrap">
-                    <img class="lineup-img" src="assets/images/fullsizepackage.png" alt="Trọn bộ các size tã bỉm Mij:Go từ M đến 5XL" width="768" height="239">
+                    <div class="cert-row cert-row-bottom">
+                        <a class="cert-card" href="assets/docs/kiem-dinh-sgs.pdf" target="_blank" rel="noopener">
+                            <h3>Kiểm Định SGS</h3>
+                            <div class="cert-thumb">
+                                <img src="assets/images/cert-sgs.jpg" alt="Báo cáo Kiểm Định SGS" width="183" height="267">
+                            </div>
+                        </a>
+
+                        <a class="cert-card" href="assets/docs/b766a28e-4e4b-4b7f-94aa-21c8806346c0.jpg" target="_blank" rel="noopener">
+                            <h3>Giấy Chứng Nhận</h3>
+                            <div class="cert-thumb">
+                                <img src="assets/docs/b766a28e-4e4b-4b7f-94aa-21c8806346c0.jpg" alt="Giấy Chứng Nhận Tã Bỉm Mij:Go" width="183" height="267">
+                            </div>
+                        </a>
+
+                        <a class="cert-card" href="assets/docs/KQ-Q326A077489-HD007409-R.pdf" target="_blank" rel="noopener">
+                            <h3>Phiếu Kết Quả<br>Thử Nghiệm</h3>
+                            <div class="cert-thumb">
+                                <img src="assets/images/cert-kq-thu-nghiem.jpg" alt="Phiếu Kết Quả Thử Nghiệm Tã Bỉm Mij:Go" width="183" height="267">
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -229,41 +242,59 @@
             </div>
         </section>
 
-        <!-- Section 5: Certifications -->
-        <section class="cert-section">
-            <img class="decor-flower" src="assets/images/leaf-decor.svg" alt="" aria-hidden="true">
-            <img class="decor-paw cert-paw" src="assets/images/paw.png" alt="" aria-hidden="true">
+        <!-- Section 3: Size Guide & Product Lineup -->
+        <section class="size-section">
+            <div class="size-bg" aria-hidden="true"></div>
+            <img class="decor-paw paw-left" src="assets/images/paw.png" alt="" aria-hidden="true">
+            <img class="decor-paw paw-right" src="assets/images/paw.png" alt="" aria-hidden="true">
 
-            <div class="container cert-inner">
+            <div class="container size-inner">
                 <h2 class="section-heading">
-                    Chứng nhận<br>Tã bỉm Mij:Go
+                    Chọn size dễ dàng,<br>hợp dáng bé cưng
                 </h2>
 
-                <div class="cert-grid">
-                    <a class="cert-card" href="assets/docs/chung-thu-giam-dinh-mijgo.pdf" target="_blank" rel="noopener">
-                        <h3>Chứng Thư Giám Định<br>Tã Bỉm Mij:Go</h3>
-                        <div class="cert-thumb">
-                            <img src="assets/images/cert-giamdinh.jpg" alt="Chứng Thư Giám Định Tã Bỉm Mij:Go" width="183" height="267">
+                <div class="size-grid" role="list" aria-label="Bảng size tã bỉm Mij:Go">
+                    <div class="size-row size-row-top">
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-m.png" alt="Size M: 6 đến 11kg, 50 miếng mỗi bịch" width="120" height="149">
                         </div>
-                    </a>
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-l.png" alt="Size L: 9 đến 14kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-xl.png" alt="Size XL: 12 đến 17kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-xxl.png" alt="Size XXL: 15 đến 20kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                    </div>
+                    <div class="size-row size-row-bottom">
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-3xl.png" alt="Size 3XL: 18 đến 23kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-4xl.png" alt="Size 4XL: 22 đến 28kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                        <div class="size-item" role="listitem">
+                            <img src="assets/images/size-5xl.png" alt="Size 5XL: trên 27kg, 50 miếng mỗi bịch" width="120" height="149">
+                        </div>
+                    </div>
+                </div>
 
-                    <a class="cert-card" href="assets/docs/kiem-dinh-quatest-3.pdf" target="_blank" rel="noopener">
-                        <h3>Kiểm Định QUATEST 3</h3>
-                        <div class="cert-thumb">
-                            <img src="assets/images/cert-quatest3.jpg" alt="Phiếu kết quả thử nghiệm Kiểm Định QUATEST 3" width="183" height="267">
-                        </div>
-                    </a>
-
-                    <a class="cert-card" href="assets/docs/kiem-dinh-sgs.pdf" target="_blank" rel="noopener">
-                        <h3>Kiểm Định SGS</h3>
-                        <div class="cert-thumb">
-                            <img src="assets/images/cert-sgs.jpg" alt="Báo cáo Kiểm Định SGS" width="183" height="267">
-                        </div>
-                    </a>
+                <div class="lineup-wrap">
+                    <img class="lineup-img" src="assets/images/fullsizepackage.png" alt="Trọn bộ các size tã bỉm Mij:Go từ M đến 5XL" width="768" height="239">
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Lightbox Pop-up for Gallery Images -->
+    <div class="lightbox" id="gallery-lightbox" hidden>
+        <button type="button" class="lightbox-close" aria-label="Đóng">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">&#10094;</button>
+        <img class="lightbox-img" src="" alt="Hình ảnh sản phẩm Mij:Go">
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp theo">&#10095;</button>
+    </div>
 
     <!-- Footer (Main Brand & Importer Info Only) -->
     <footer class="site-footer">

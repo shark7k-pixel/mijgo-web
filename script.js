@@ -1,3 +1,4 @@
+// Video Play/Pause Overlay
 document.querySelectorAll('[data-video-box]').forEach((box) => {
     const video = box.querySelector('video');
     const playBtn = box.querySelector('.video-play-btn');
@@ -35,3 +36,90 @@ document.querySelectorAll('[data-video-box]').forEach((box) => {
         video.load();
     });
 });
+
+// Gallery Slider (3 per view) + Lightbox Pop-up
+(async () => {
+    const slider = document.querySelector('[data-gallery-slider]');
+    const track = document.querySelector('[data-gallery-track]');
+    const prevBtn = slider?.querySelector('.gallery-prev');
+    const nextBtn = slider?.querySelector('.gallery-next');
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = lightbox?.querySelector('.lightbox-img');
+    if (!slider || !track || !lightbox || !lightboxImg) return;
+
+    let images = [];
+    try {
+        const res = await fetch('assets/images/hinh-anh/gallery.json');
+        if (!res.ok) return;
+        images = await res.json();
+    } catch {
+        return;
+    }
+    if (!images.length) return;
+
+    const visibleCount = 3;
+    let index = 0;
+    let lightboxIndex = 0;
+
+    images.forEach((src, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'gallery-slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Hình ảnh Tã bỉm Mij:Go ${i + 1}`;
+        img.addEventListener('click', () => openLightbox(i));
+        slide.appendChild(img);
+        track.appendChild(slide);
+    });
+
+    const maxIndex = Math.max(0, images.length - visibleCount);
+    const updateSlider = () => {
+        track.style.transform = `translateX(-${(index * 100) / visibleCount}%)`;
+        if (prevBtn) prevBtn.disabled = index <= 0;
+        if (nextBtn) nextBtn.disabled = index >= maxIndex;
+    };
+
+    prevBtn?.addEventListener('click', () => {
+        if (index > 0) {
+            index -= 1;
+            updateSlider();
+        }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+        if (index < maxIndex) {
+            index += 1;
+            updateSlider();
+        }
+    });
+
+    const openLightbox = (i) => {
+        lightboxIndex = i;
+        lightboxImg.src = images[lightboxIndex];
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+    };
+
+    lightbox.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
+    lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex - 1 + images.length) % images.length;
+        lightboxImg.src = images[lightboxIndex];
+    });
+    lightbox.querySelector('.lightbox-next')?.addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex + 1) % images.length;
+        lightboxImg.src = images[lightboxIndex];
+    });
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.hidden && e.key === 'Escape') closeLightbox();
+    });
+
+    updateSlider();
+})();
